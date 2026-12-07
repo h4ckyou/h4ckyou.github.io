@@ -1,6 +1,6 @@
 ---
 title: Hack Smarter Christmas
-date: 2026-12-07 16:30:00 +0100
+date: 2026-12-07 12:00:00 +0100
 categories: [Machines]
 tags: [Active Directory, Hack Smarter]
 math: true
