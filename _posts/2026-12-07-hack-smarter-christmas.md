@@ -24,6 +24,11 @@ I'll be keeping every day's writeup in this single post, so check back as the ca
 
 ## Day 1 - MartiniAD
 
+> **Objective:** An adult beverage company "Martini Bars" recently had a corporate breach and the compliance and risk team dictates they perform a penetration test at one of their branch offices. The Hack Smarter team has been authorized to perform an internal black box pentest.
+>
+> **Initial Access:** The client has provided you with VPN access to their internal network, but no credentials.
+{: .prompt-info }
+
 MartiniAD is a small single-host Active Directory box built around the `DRY.MARTINI.BARS` domain. The path runs from an anonymous SMB share leak, through a cracked Kerberoast, a bit of password reuse, and finishes with a DCSync for full domain compromise.
 
 ### Recon
@@ -210,6 +215,11 @@ A nice, clean chain to kick off the calendar: anonymous share credential leak to
 
 ## Day 2 - Arasaka
 
+> **Objective and Scope:** You are a member of the Hack Smarter Red Team. This penetration test will operate under an assumed breach scenario, starting with valid credentials for a standard domain user, `faraday`.
+>
+> The primary goal is to simulate a realistic attack, identifying and exploiting vulnerabilities to escalate privileges from a standard user to a Domain Administrator.
+{: .prompt-info }
+
 Arasaka is a Cyberpunk-flavoured single-DC box on the `hacksmarter.local` domain. We're handed a low-privileged account and work our way through a chain of Kerberoasts and ACL abuses across a string of service accounts, before finishing with an AD CS **ESC1** attack to impersonate a Domain Admin.
 
 Starting credentials:
@@ -382,6 +392,11 @@ Another tidy chain: `faraday` to kerberoast `alt.svc`, GenericAll to reset `Yori
 ---
 
 ## Day 4 - Hunter
+
+> **Objective / Scope:** You are an operator for the Hack Smarter Red Team, currently conducting a black-box assessment on a client's external login portal. As part of the initial reconnaissance phase, our OSINT analysts have compiled a list of potential usernames.
+>
+> You need to identify which one is a valid username for the web application. A `usernames.txt` file (1.96 kB) is provided with the lab.
+{: .prompt-info }
 
 Hunter swaps the Active Directory boxes for a Linux target running a small web portal. The interesting part so far is the password reset: it returns the same generic message for every username, but the backend leaks a valid account through a timing side-channel. This writeup covers the box up to user enumeration, which is as far as I have taken it; I will extend it once I finish the foothold.
 
